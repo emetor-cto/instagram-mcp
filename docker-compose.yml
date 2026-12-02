@@ -21,8 +21,10 @@ services:
       - ./logs:/app/logs
       - ./cache:/app/cache
       - ./config:/app/config:ro
+    # 8000 is the Coolify UI. 9031 is free on this host.
+    # Already taken nearby: 9002, 9009, 9013, 9014, 9020, 9021, 9022, 9030.
     ports:
-      - "8000:8000"
+      - "9031:8000"
     networks:
       - mcp-network
     healthcheck:
@@ -37,8 +39,8 @@ services:
     image: redis:7-alpine
     container_name: instagram-mcp-redis
     restart: unless-stopped
-    ports:
-      - "6379:6379"
+    expose:
+      - "6379"
     volumes:
       - redis_data:/data
     networks:
@@ -60,8 +62,8 @@ services:
     image: instagram-mcp-prometheus
     container_name: instagram-mcp-prometheus
     restart: unless-stopped
-    ports:
-      - "9090:9090"
+    expose:
+      - "9090"
     volumes:
       - prometheus_data:/prometheus
     networks:
