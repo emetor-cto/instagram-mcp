@@ -50,15 +50,19 @@ services:
       timeout: 10s
       retries: 3
 
-  # Monitoring with Prometheus (optional)
+  # Monitoring with Prometheus (optional).
+  # Config is baked into the image. A bind mount of prometheus.yml breaks on
+  # Coolify once Docker has created that host path as a directory.
   prometheus:
-    image: prom/prometheus:latest
+    build:
+      context: ./monitoring
+      dockerfile: Dockerfile
+    image: instagram-mcp-prometheus
     container_name: instagram-mcp-prometheus
     restart: unless-stopped
     ports:
       - "9090:9090"
     volumes:
-      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus_data:/prometheus
     networks:
       - mcp-network
